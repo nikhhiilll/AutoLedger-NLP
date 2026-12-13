@@ -1,0 +1,296 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transactions | AutoLedger NLP</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+<div class="app-shell">
+
+<aside class="sidebar" id="sidebar">
+<a class="brand" href="index.html">
+<span class="brand-mark">A</span>
+<span>AutoLedger<span class="brand-dot">.</span><small>PERSONAL FINANCE</small></span>
+</a>
+
+<div class="side-label">WORKSPACE</div>
+
+<nav class="nav-menu">
+<a class="nav-link" href="index.html"><span class="nav-icon">▦</span> Dashboard</a>
+<a class="nav-link active" href="transactions.html"><span class="nav-icon">↕</span> Transactions</a>
+<a class="nav-link" href="#"><span class="nav-icon">◉</span> Analytics</a>
+<a class="nav-link" href="#"><span class="nav-icon">▤</span> Budgets</a>
+<a class="nav-link" href="#"><span class="nav-icon">◎</span> Savings goals</a>
+</nav>
+
+<div class="side-label tools-label">TOOLS</div>
+
+<nav class="nav-menu">
+<a class="nav-link" href="#"><span class="nav-icon">✧</span> AI Assistant <span class="new-tag">NEW</span></a>
+<a class="nav-link" href="#"><span class="nav-icon">⚙</span> Settings</a>
+</nav>
+
+<div class="sidebar-bottom">
+<div class="help-card">
+<div class="help-icon">✦</div>
+<strong>Need a hand?</strong>
+<p>Your financial assistant is ready to help.</p>
+<a href="#">Chat with assistant →</a>
+</div>
+
+<div class="profile-mini">
+<div class="avatar">NP</div>
+<div>
+<strong>Nikhil Patil</strong>
+<small>Personal account</small>
+</div>
+<span class="profile-more">···</span>
+</div>
+</div>
+</aside>
+
+<main class="main-content">
+
+<header class="topbar">
+<button class="menu-toggle" id="menuToggle">☰</button>
+<div class="breadcrumb">Workspace <span>/</span> <strong>Transactions</strong></div>
+<div class="top-actions">
+<span class="date-label" id="todayLabel"></span>
+<button class="icon-button">♧</button>
+<div class="avatar top-avatar">NP</div>
+</div>
+</header>
+
+<section class="page-wrap">
+
+<div class="welcome-row">
+<div>
+<p class="eyebrow">MONEY ACTIVITY</p>
+<h1>Transactions</h1>
+<p class="muted">A clear view of every rupee coming in and going out.</p>
+</div>
+<button class="primary-button" id="addTransactionBtn">
+<span>＋</span> Add transaction
+</button>
+</div>
+
+<div class="summary-grid transaction-summary">
+
+<article class="summary-card">
+<div class="card-top">
+<span>All transactions</span>
+<span class="metric-icon saving-icon">↕</span>
+</div>
+<h2 id="transactionCount">8</h2>
+<div class="card-foot"><span>Across all categories</span></div>
+</article>
+
+<article class="summary-card">
+<div class="card-top">
+<span>Money in</span>
+<span class="metric-icon income-icon">↓</span>
+</div>
+<h2>₹1,20,000</h2>
+<div class="card-foot"><span class="trend positive">Income received</span></div>
+</article>
+
+<article class="summary-card">
+<div class="card-top">
+<span>Money out</span>
+<span class="metric-icon expense-icon">↑</span>
+</div>
+<h2>₹35,750</h2>
+<div class="card-foot"><span>Expenses recorded</span></div>
+</article>
+
+</div>
+
+<section class="panel all-transactions">
+
+<div class="panel-heading">
+<div>
+<h3>All transactions</h3>
+<p class="muted">Search, filter and review your activity</p>
+</div>
+<button class="secondary-button" id="exportBtn">↓ Export CSV</button>
+</div>
+
+<div class="filter-row">
+<input id="searchInput" class="search-input" type="search" placeholder="⌕ Search transactions...">
+
+<select id="typeFilter" class="select-control">
+<option value="all">All types</option>
+<option value="income">Income</option>
+<option value="expense">Expense</option>
+</select>
+
+<select id="categoryFilter" class="select-control">
+<option value="all">All categories</option>
+<option>Food</option>
+<option>Transport</option>
+<option>Shopping</option>
+<option>Entertainment</option>
+<option>Salary</option>
+<option>Bills</option>
+</select>
+</div>
+
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th>TRANSACTION</th>
+<th>CATEGORY</th>
+<th>DATE</th>
+<th>PAYMENT</th>
+<th>TYPE</th>
+<th>AMOUNT</th>
+</tr>
+</thead>
+<tbody id="transactionsBody"></tbody>
+</table>
+</div>
+
+<div class="empty-state" id="emptyState" hidden>
+No transactions match your search.
+</div>
+
+</section>
+
+<footer class="footer-note">
+AutoLedger NLP <span>·</span> Your money, made meaningful.
+</footer>
+
+</section>
+</main>
+</div>
+
+<!-- Add Transaction Modal -->
+
+<div class="modal-backdrop" id="transactionModal" hidden>
+
+<div class="modal-card">
+
+<div class="modal-heading">
+<div>
+<h3>Add transaction</h3>
+<p class="muted">Record a new money movement</p>
+</div>
+<button class="close-modal" id="closeModal">×</button>
+</div>
+
+<form id="transactionForm">
+
+<label>
+Description
+<input name="description" required placeholder="e.g. Grocery shopping">
+</label>
+
+<div class="form-two">
+
+<label>
+Amount (₹)
+<input name="amount" type="number" min="1" step="0.01" required placeholder="0.00">
+</label>
+
+<label>
+Type
+<select name="type">
+<option value="expense">Expense</option>
+<option value="income">Income</option>
+</select>
+</label>
+
+</div>
+
+<div class="form-two">
+
+<label>
+Category
+<select name="category">
+<option>Food</option>
+<option>Transport</option>
+<option>Shopping</option>
+<option>Entertainment</option>
+<option>Salary</option>
+<option>Bills</option>
+<option>Other</option>
+</select>
+</label>
+
+<label>
+Date
+<input
+name="date"
+id="transactionDate"
+type="date"
+required
+>
+</label>
+
+</div>
+
+<p id="dateValidationMessage" class="muted" style="font-size:12px; margin-top:-8px; margin-bottom:14px;">
+Only dates from the current month up to today are allowed.
+</p>
+
+<label>
+Payment method
+<select name="payment">
+<option>UPI</option>
+<option>Cash</option>
+<option>Debit card</option>
+<option>Credit card</option>
+<option>Bank transfer</option>
+</select>
+</label>
+
+<button class="primary-button modal-submit" type="submit">
+Save transaction
+</button>
+
+</form>
+</div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const dateInput = document.getElementById("transactionDate");
+
+    if (dateInput) {
+        const today = new Date();
+
+        const year = today.getFullYear();
+        const month = String(today.getMonth() + 1).padStart(2, "0");
+        const day = String(today.getDate()).padStart(2, "0");
+
+        const todayString = `${year}-${month}-${day}`;
+        const firstDay = `${year}-${month}-01`;
+
+        dateInput.min = firstDay;
+        dateInput.max = todayString;
+        dateInput.value = todayString;
+
+        dateInput.addEventListener("change", function () {
+            if (this.value < firstDay || this.value > todayString) {
+                alert("Please select a date from the current month only.");
+                this.value = todayString;
+            }
+        });
+    }
+});
+</script>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/transactions.js"></script>
+<script src="assets/js/app.js"></script>
+
+</body>
+</html>

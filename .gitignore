@@ -1,0 +1,11 @@
+# Local secrets / environment files
+.env
+config/config.local.php
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+# Local database credentials
+config/config.php
+config/test_db.php
